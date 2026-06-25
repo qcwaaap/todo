@@ -1,7 +1,8 @@
 from uuid import UUID
-from pydantic import BaseModel
+
+from web_fractal.dtos import Base
 
 
-class CreateTodoDTO(BaseModel):
+class CreateTodoDTO(Base):
     title: str
     user_id: UUID

@@ -1,10 +1,11 @@
 from uuid import UUID
-from pydantic import BaseModel, EmailStr
+
+from pydantic import EmailStr
+
+from web_fractal.dtos import Base
 
 
-class UserDM(BaseModel):
+class UserDM(Base):
     id: UUID
     email: EmailStr
     name: str
-
-    model_config = {"from_attributes": True}

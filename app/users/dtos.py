@@ -1,6 +1,8 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import EmailStr
+
+from web_fractal.dtos import Base
 
 
-class CreateUserDTO(BaseModel):
+class CreateUserDTO(Base):
     email: EmailStr
     name: str

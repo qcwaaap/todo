@@ -1,11 +1,10 @@
 from uuid import UUID
-from pydantic import BaseModel
+
+from web_fractal.dtos import Base
 
 
-class TodoDM(BaseModel):
+class TodoDM(Base):
     id: UUID
     title: str
     completed: bool
     user_id: UUID
-
-    model_config = {"from_attributes": True}
