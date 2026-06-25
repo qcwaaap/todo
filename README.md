@@ -39,6 +39,12 @@ todo_app/
 # 1. Установить зависимости
 pip install -r requirements.txt
 
+pip install aiohttp
+
+pip install pytz
+
+pip install furl
+
 # 2. Запустить сервер (БД создаётся автоматически при старте)
 python -m entrypoints.run
 ```
