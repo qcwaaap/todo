@@ -6,8 +6,8 @@ from web_fractal.db import UnitOfWork, serialize
 
 from app.users.exceptions import UserNotFound
 
-from .dtos import CreateTodoDTO
 from .dms import TodoDM
+from .dtos import CreateTodoDTO
 from .exceptions import TodoNotFound
 from .interfaces import TodoControllerABC, TodoRepoABC, TodoServiceABC
 
@@ -48,5 +48,5 @@ class TodoController(TodoControllerABC):
                 await session.commit()
                 await session.refresh(todo)
             except TodoNotFound:
-                raise HTTPException(status.HTTP_404_NOT_FOUND, "Todo не найдено")
+                raise HTTPException(status.HTTP_404_NOT_FOUND, "Задача не найдена")
             return serialize(TodoDM, todo, as_list=False)

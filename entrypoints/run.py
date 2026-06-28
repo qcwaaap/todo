@@ -1,4 +1,3 @@
-import asyncio
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
@@ -8,12 +7,12 @@ import app.config as settings
 
 app = FastAPI(title="ToDo API")
 
+_, engine = bundle(app)
+
 
 @app.get("/", include_in_schema=False)
 async def root():
     return RedirectResponse(url="/docs")
-
-_, engine = bundle(app)
 
 
 @app.on_event("startup")

@@ -4,8 +4,8 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy.ext.asyncio import async_sessionmaker
 from web_fractal.db import UnitOfWork, serialize
 
-from .dtos import CreateUserDTO
 from .dms import UserDM
+from .dtos import CreateUserDTO
 from .exceptions import UserConflictError, UserNotFound
 from .interfaces import UserControllerABC, UserRepoABC
 
@@ -36,5 +36,5 @@ class UserController(UserControllerABC):
             try:
                 user = await self.user_repo.get_by_id(session, user_id)
             except UserNotFound:
-                raise HTTPException(status.HTTP_404_NOT_FOUND, "User не найден")
+                raise HTTPException(status.HTTP_404_NOT_FOUND, "Пользователь не найден")
             return serialize(UserDM, user, as_list=False)
